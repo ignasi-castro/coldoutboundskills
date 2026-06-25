@@ -1,0 +1,111 @@
+name: "Market Map Spain — Fabricantes Industriales"
+schedule:
+  timezone: Europe/Madrid
+  days: [1, 2, 3, 4, 5]
+  start_hour: "08:00"
+  end_hour: "17:00"
+  min_time_btw_emails: 10
+  max_leads_per_day: 30
+inbox_selection:
+  tag: active
+  count: 20
+sequences:
+  - step: 1
+    delay_days: 0
+    variants:
+      - label: A
+        subject: "{{first_name}}, una pregunta sobre {{company_name}}"
+        body: |
+          {{first_name}}, he visto que {{company_name}} tiene {{ai_sales_team_size}} personas en el equipo comercial.
+
+          Si cada uno visita 8-10 empresas por semana, estáis cubriendo unas {{ai_weekly_coverage}} empresas al mes.
+
+          Pero hay más de {{ai_company_count}} empresas que podrían comprar {{ai_specific_product}}. A ese ritmo, tardáis {{ai_months_to_cover}} meses en llegar a todas.
+
+          Hemos generado 7.000.000€ a Weber SG sin tener que contratar a un solo comercial más.
+
+          Te importa si te llamo y te cuento cómo?
+
+  - step: 2
+    delay_days: 3
+    variants:
+      - label: A
+        subject: "{{ai_product_category}}"
+        body: |
+          {{first_name}}, he estado analizando el mercado de {{ai_product_category}}.
+
+          {{ai_competitor_name}} ha contratado {{ai_competitor_new_hires}} comerciales en los últimos 6 meses. Están yendo a por las mismas empresas que vosotros.
+
+          Nosotros hemos generado más de 7.000.000€ a Weber SG sin contratar a un solo comercial más.
+
+          Te importa si te llamo y te enseño cómo podéis vender más que {{ai_competitor_name}} sin ampliar el equipo?
+
+  - step: 3
+    delay_days: 4
+    variants:
+      - label: A
+        subject: "{{ai_specific_product}}"
+        body: |
+          {{first_name}}, sabéis cuántas empresas podrían estar comprando {{ai_specific_product}} ahora mismo?
+
+          La mayoría de fabricantes que conozco cubren un 20-30% de su mercado. El resto no saben ni que existen (y eso es dinero perdido).
+
+          Tenemos más de 30 herramientas que mapean todo el mercado, incluidas las empresas más pequeñas que son difíciles de encontrar.
+
+          Os gustaría saber todas las empresas que pueden compraros?
+
+  - step: 4
+    delay_days: 4
+    variants:
+      - label: A
+        subject: "un ejemplo real"
+        body: |
+          {{first_name}}, te pongo un ejemplo real.
+
+          RiderGlass fabricaba vidrio industrial y dependía casi por completo de clientes que ya les conocían o les llegaban por recomendación.
+
+          Trabajamos con ellos para identificar todo su mercado potencial y poner su oferta delante de todas esas oportunidades, sin ampliar el equipo comercial.
+
+          Resultado: más de 3.000.000€ adicionales sin contratar a ningún comercial más.
+
+          Si quieres te puedo enseñar el paso a paso de cómo lo hicimos.
+
+  - step: 5
+    delay_days: 4
+    variants:
+      - label: A
+        subject: "última pregunta"
+        body: |
+          {{first_name}}, no quiero ser pesado.
+
+          Solo quería saber si generar más oportunidades comerciales sin ampliar el equipo es algo que os interesa ahora mismo.
+
+          Si sí, te cuento en 10' cómo hemos generado 7.000.000€ a Weber SG y 3.000.000€ a RiderGlass.
+
+          Si no, os deseo mucha suerte con el trimestre!
+
+variables:
+  - name: ai_sales_team_size
+    source: "LinkedIn — count people with sales/commercial roles at the company"
+    example: "4"
+  - name: ai_weekly_coverage
+    source: "Calculated: ai_sales_team_size × 8 × 4"
+    example: "128"
+  - name: ai_company_count
+    source: "Prospeo search for companies matching their buyer profile in their region"
+    example: "340"
+  - name: ai_specific_product
+    source: "Website scrape — specific product they manufacture"
+    example: "válvulas industriales"
+  - name: ai_months_to_cover
+    source: "Calculated: ai_company_count / ai_weekly_coverage"
+    example: "11"
+  - name: ai_product_category
+    source: "Website scrape — broader product category"
+    example: "válvulas y equipos hidráulicos"
+  - name: ai_competitor_name
+    source: "Industry research — direct competitor"
+    example: "Válvulas Arco"
+  - name: ai_competitor_new_hires
+    source: "LinkedIn — competitor sales hires in last 6 months"
+    example: "3"
