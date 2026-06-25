@@ -1,0 +1,181 @@
+business:
+  name: Procredis
+  website: https://www.procredis.com
+  one_liner: "Procredis builds outbound systems that generate commercial opportunities without needing to hire more sales people"
+  tone: casual
+  service_line: outbound
+
+offer:
+  primary_cta: "Want me to send the list?"
+  lead_magnet: "Market Map — list of companies in their region/industry they're not talking to yet"
+  lead_magnet_details: "Pull a list of 200+ companies matching their buyer profile that they're probably not reaching today"
+  lead_magnet_cta_example: "I pulled a list of 200+ [industry] companies in [region] that could be buying [product category] from you. Want me to send it?"
+  value_prop: "Stop relying on inbound — see every company you could be selling to and reach them without hiring more reps"
+
+icp_hard_filters:
+  job_titles:
+    # English
+    - Head of Sales
+    - Sales Director
+    - Director of Sales
+    - VP of Sales
+    - VP Sales
+    - SVP Sales
+    - Chief Sales Officer
+    - CSO
+    - Commercial Director
+    - Head of Commercial
+    - VP Commercial
+    - Chief Commercial Officer
+    - CCO
+    - Head of Business Development
+    - Business Development Director
+    - Director of Business Development
+    - VP Business Development
+    - CEO
+    - Chief Executive Officer
+    - Managing Director
+    - General Manager
+    - President
+    - Owner
+    - "Founder & CEO"
+    - "Co-Founder & CEO"
+    - General Director
+    # French
+    - Directeur Commercial
+    - Directrice Commerciale
+    - Responsable Commercial
+    - Responsable Commerciale
+    - Directeur des Ventes
+    - Directeur Général
+    - DG
+    - PDG
+    - Président Directeur Général
+    - Gérant
+    # German
+    - Vertriebsleiter
+    - Vertriebsdirektor
+    - Verkaufsleiter
+    - Leiter Vertrieb
+    - Geschäftsführer
+    - Geschäftsführerin
+    - Direktor Vertrieb
+    - Handelsleiter
+    # Spanish
+    - Director Comercial
+    - Director de Ventas
+    - Jefe de Ventas
+    - Director General
+    - Gerente General
+    - Director de Desarrollo de Negocio
+    # Italian
+    - Direttore Commerciale
+    - Direttore Vendite
+    - Responsabile Vendite
+    - Amministratore Delegato
+    - Direttore Generale
+    # Portuguese
+    - Diretor Comercial
+    - Diretor de Vendas
+    - Gerente Comercial
+    - Diretor Geral
+    # Dutch
+    - Commercieel Directeur
+    - Hoofd Verkoop
+    - Algemeen Directeur
+    # Chinese
+    - 销售总监
+    - 销售经理
+    - 商务总监
+    - 业务发展总监
+    - 总经理
+    - 首席执行官
+    - 总裁
+    - 董事长
+  industries_in:
+    - General Manufacturing
+    - Industrial Automation
+    - Building Materials
+    - Glass, Ceramics & Concrete
+    - Machinery
+    - Electrical & Electronic Manufacturing
+    - Plastics
+    - Packaging & Containers
+    - Mining & Metals
+    - Chemicals
+    - Paper & Forest Products
+    - Textiles
+    - Food Production
+    - Automotive
+    - Aviation & Aerospace
+    - Defense & Space
+    - Shipbuilding
+    - Railroad Manufacture
+    - Renewables & Environment
+    - Oil & Energy
+  industries_out:
+    - Consumer Goods (B2C)
+    - Retail
+    - Restaurants
+    - Food & Beverages (B2C)
+    - Apparel & Fashion (B2C)
+  headcount_min: 20
+  headcount_max: 300
+  countries:
+    # Europe
+    - FR
+    - DE
+    - ES
+    - IT
+    - PT
+    - NL
+    - BE
+    - GB
+    - CH
+    - AT
+    - SE
+    - DK
+    - NO
+    - FI
+    - PL
+    - CZ
+    - IE
+    # Americas
+    - US
+    # Asia
+    - CN
+  states: []
+  excluded_domains:
+    - saint-gobain.com
+    - weber.com
+    - riderglass.com
+
+icp_soft_preferences:
+  triggers:
+    - recently_hired_sales_leader
+    - expanding_to_new_market
+    - launched_new_product_line
+    - opened_new_facility
+    - recently_acquired
+  personas_to_prioritize:
+    - "CEO / General Director at companies under 100 employees (more likely the buyer)"
+    - "Sales Director / Commercial Director at companies 100-300 employees"
+
+legal:
+  banned_words: []
+  regulated_industry: false
+
+infrastructure_status:
+  smartlead_inboxes: true
+  inboxes_warmed: true
+  smartlead_api_key: true
+  prospeo_api_key: true
+  millionverifier_api_key: false
+
+icp_qualification_prompt:
+  path: profiles/procredis-outbound/icp-prompt.txt
+  tuned_at: 2026-06-25
+  rounds_to_convergence: 3
+  final_batch_size: 10
+
+created_at: 2026-06-25
