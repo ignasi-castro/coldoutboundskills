@@ -148,23 +148,28 @@ async function main() {
     'ai_competitor_name', 'ai_competitor_new_hires'
   ];
 
-  for (let i = 0; i < leads.length; i += BATCH_SIZE) {
-    const batch = leads.slice(i, i + BATCH_SIZE);
+  // Filter leads: must have valid email
+  const validLeads = leads.filter(l => l.email && l.email.includes('@') && !l.email.includes('*'));
+  console.log(`Valid leads with email: ${validLeads.length} / ${leads.length}`);
+
+  for (let i = 0; i < validLeads.length; i += BATCH_SIZE) {
+    const batch = validLeads.slice(i, i + BATCH_SIZE);
     const leadList = batch.map(lead => {
       const obj: any = {
-        email: lead.email,
-        first_name: lead.first_name,
-        last_name: lead.last_name,
-        company_name: lead.company_name,
+        email: lead.email.trim(),
+        first_name: (lead.first_name || '').trim(),
+        last_name: (lead.last_name || '').trim(),
+        company_name: (lead.company_name || '').replace(/[®™©]/g, '').trim(),
       };
-      // Add custom fields
+      // Add custom fields — clean values
       const cf: Record<string, string> = {};
       for (const field of customFields) {
-        if (lead[field]) cf[field] = lead[field];
+        const val = (lead[field] || '').trim();
+        if (val) cf[field] = val;
       }
-      if (lead.linkedin_url) cf.linkedin_url = lead.linkedin_url;
-      if (lead.job_title) cf.job_title = lead.job_title;
-      if (lead.company_domain) cf.company_domain = lead.company_domain;
+      if (lead.linkedin_url) cf.linkedin_url = lead.linkedin_url.trim();
+      if (lead.job_title) cf.job_title = lead.job_title.trim();
+      if (lead.company_domain) cf.company_domain = lead.company_domain.trim();
       obj.custom_fields = cf;
       return obj;
     });
@@ -177,7 +182,7 @@ async function main() {
     }
     await sleep(500);
   }
-  console.log(`✓ ${uploaded} leads uploaded (${Math.ceil(leads.length / BATCH_SIZE)} batches)`);
+  console.log(`✓ ${uploaded} leads uploaded (${Math.ceil(validLeads.length / BATCH_SIZE)} batches)`);
 
   // 5. Settings
   try {
