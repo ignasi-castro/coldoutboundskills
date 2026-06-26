@@ -145,7 +145,7 @@ async function main() {
   const customFields = [
     'ai_specific_product', 'ai_product_category', 'ai_sales_team_size',
     'ai_weekly_coverage', 'ai_company_count', 'ai_months_to_cover',
-    'ai_competitor_name', 'ai_competitor_new_hires'
+    'ai_competitor_name', 'ai_competitor_new_hires', 'ai_region'
   ];
 
   // Filter leads: must have valid email
