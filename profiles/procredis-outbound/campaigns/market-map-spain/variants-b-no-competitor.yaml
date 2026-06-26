@@ -18,7 +18,7 @@ sequences:
         body: |
           {{first_name}}, he visto que tenéis {{ai_sales_team_size}} personas en el equipo comercial.
 
-          Si cada uno visita 8-10 empresas por semana, estáis cubriendo unas {{ai_weekly_coverage}} empresas al mes.
+          Si cada uno visita 2-3 empresas nuevas por semana (el resto son clientes actuales), estáis cubriendo unas {{ai_weekly_coverage}} empresas nuevas al mes.
 
           Pero hay más de {{ai_company_count}} empresas en {{ai_region}} que podrían comprar {{ai_specific_product}}. A ese ritmo, tardáis {{ai_months_to_cover}} meses en llegar a todas.
 
